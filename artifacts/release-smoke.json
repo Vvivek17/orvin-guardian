@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "release": "2.1.0",
+  "archive_integrity": "all CRCs and manifest SHA256 hashes match",
+  "asset_references": "all built JS/CSS references resolve",
+  "secret_and_runtime_exclusions": "passed",
+  "extracted_archive_pytest": "73 passed, 1 nonfatal dependency deprecation warning",
+  "source_preservation": "all 68 previous non-build source/docs/config files and 37 original test functions retained",
+  "browser_flows": 12,
+  "cli_full_http_smoke": "hold=1, docs pass=0; local synthetic mode",
+  "new_real_provider_calls": 0,
+  "windows_execution_tested": false,
+  "source": "freshly extracted candidate archive; final package differs only in refreshed verification artifacts/manifest"
+}

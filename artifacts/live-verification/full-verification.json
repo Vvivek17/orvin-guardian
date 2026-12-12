@@ -1,0 +1,189 @@
+{
+  "started_at": "2026-11-14T07:07:20.412778+00:00",
+  "scope": "Live core integration flow, synthetic fixture only",
+  "provider_model": "openai/gpt-oss-120b",
+  "credentials_in_report": false,
+  "existing_cloud_memories_modified": false,
+  "checks": {
+    "provider_authentication": {
+      "status": "passed",
+      "hindsight": "connected",
+      "groq": "connected",
+      "configured_model": "openai/gpt-oss-120b"
+    },
+    "existing_bank_recall_after_fix": {
+      "status": "passed",
+      "returned_facts": 7,
+      "linked_documents": 1,
+      "action": "read-only recall; no existing memory updated"
+    },
+    "hindsight_retain": {
+      "status": "passed",
+      "state": "accepted"
+    },
+    "hindsight_document_linked_recall": {
+      "status": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "accepted"
+        },
+        {
+          "attempt": 2,
+          "status": "confirmed"
+        }
+      ],
+      "fact_ids": [
+        "c7ad1c6a-f79f-4fb5-942c-5ef65a3f3168",
+        "446631b2-ac98-4608-999d-222327f18fc6"
+      ]
+    },
+    "fair_memory_comparison": {
+      "status": "passed",
+      "baseline_index": 44,
+      "memory_index": 79,
+      "same_input_hash": true,
+      "memory_source": "hindsight",
+      "applied_incidents": 1
+    },
+    "failed_fix_memory": {
+      "status": "passed",
+      "recalled_unsuccessful_fixes": 2
+    },
+    "hindsight_reflection": {
+      "status": "passed",
+      "state": "completed",
+      "has_source_evidence": true,
+      "message": null
+    },
+    "groq_evidence_explanation": {
+      "status": "passed",
+      "state": "completed",
+      "model": "openai/gpt-oss-120b",
+      "usage": {
+        "queue_time": 0.115703136,
+        "prompt_tokens": 626,
+        "prompt_time": 0.027690507,
+        "completion_tokens": 580,
+        "completion_time": 1.210834009,
+        "total_tokens": 1206,
+        "total_time": 1.238524516,
+        "completion_tokens_details": {
+          "reasoning_tokens": 363
+        }
+      },
+      "message": null
+    },
+    "trusted_patch_regression": {
+      "status": "passed",
+      "baseline_exit": 1,
+      "patched_exit": 0,
+      "patch_applied": true,
+      "scope": "Trusted configuration-policy fixture only. Not a GPU benchmark, full application test, or production-safety proof."
+    },
+    "docs_negative_control": {
+      "status": "passed",
+      "priority_index": 0,
+      "applied_incidents": 0,
+      "memory_source": "not_needed"
+    },
+    "service_scope_rejection": {
+      "status": "passed",
+      "applied_incidents": 0,
+      "memory_contribution": 0
+    },
+    "already_mitigated_constraint": {
+      "status": "passed",
+      "priority_index": 16,
+      "base_index": 34,
+      "applied_incidents": 1
+    },
+    "groq_unverified_draft": {
+      "status": "passed",
+      "verification": "unverified",
+      "invented_worker_bound": false,
+      "automatically_saved": false
+    },
+    "local_persistence_reopen": {
+      "status": "passed",
+      "incident_present": true,
+      "review_present": true
+    }
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks"
+    },
+    {
+      "method": "GET",
+      "host": "api.groq.com",
+      "path": "/openai/v1/models"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-071adaef430fb50f/memories/recall"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-e72dc255461bd77f/memories"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-e72dc255461bd77f/memories/recall"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-e72dc255461bd77f/memories/recall"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-e72dc255461bd77f/memories/recall"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-e72dc255461bd77f/memories/recall"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-e72dc255461bd77f/reflect"
+    },
+    {
+      "method": "POST",
+      "host": "api.groq.com",
+      "path": "/openai/v1/chat/completions"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-e72dc255461bd77f/memories/recall"
+    },
+    {
+      "method": "POST",
+      "host": "api.hindsight.vectorize.io",
+      "path": "/v1/default/banks/orvin-guardian-e72dc255461bd77f/memories/recall"
+    },
+    {
+      "method": "POST",
+      "host": "api.groq.com",
+      "path": "/openai/v1/chat/completions"
+    }
+  ],
+  "created_test_bank": "orvin-guardian-e72dc255461bd77f",
+  "created_test_document": "inc-18766fe1-bd81-43e3-ba7a-df5994d1e882",
+  "created_synthetic_incidents": 1,
+  "production_repository_executed": false,
+  "production_deployment_verified": false,
+  "request_count": 13,
+  "duration_seconds": 17.22,
+  "completed_at": "2026-11-14T07:07:37.637426+00:00",
+  "status": "passed"
+}

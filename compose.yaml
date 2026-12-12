@@ -1,0 +1,13 @@
+services:
+  guardian:
+    build: .
+    ports:
+      - '8000:8000'
+    env_file: .env
+    environment:
+      GUARDIAN_DATA_DIR: /app/data
+    volumes:
+      - guardian-data:/app/data
+    restart: unless-stopped
+volumes:
+  guardian-data:

@@ -1,0 +1,13 @@
+
+> orvin-guardian-web@2.1.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1580 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.90 kB │ gzip:  0.56 kB
+dist/assets/index-CjCOwCVU.css   71.44 kB │ gzip: 14.96 kB
+dist/assets/index-CdGyC4uI.js   231.30 kB │ gzip: 68.85 kB
+✓ built in 2.55s

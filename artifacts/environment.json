@@ -1,0 +1,16 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.1.189+-x86_64-with-glibc2.41",
+  "node": "v20.20.2",
+  "npm": "10.8.2",
+  "live_hindsight_tested": true,
+  "live_groq_tested": true,
+  "docker_tested": false,
+  "live_verification_report": "artifacts/live-verification/full-verification.json",
+  "live_test_scope": "14 bounded synthetic integration checks; existing bank read-only",
+  "current_release": "2.1.0",
+  "current_regression_tests": 73,
+  "current_browser_flows": 12,
+  "new_live_provider_calls_for_repository_merge": false,
+  "friend_repository_commit": "f124d826d868d86f42d3e4d386b8655c70e019ff"
+}

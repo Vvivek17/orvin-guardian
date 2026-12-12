@@ -1,0 +1,19 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "steps": [
+    "Clean isolated workspace loads without JavaScript errors",
+    "User-triggered synthetic memory seeding refreshes scope candidates",
+    "Memory-informed review renders priority 79 and evidence-linked finding",
+    "Real trusted fixture check displays before fail / patched pass",
+    "Controlled comparison renders actual 44/79 outputs",
+    "Memory library exposes actual local-only provenance and disables cloud action without configuration",
+    "Release desk derives milestones from real retained/compared/checked state, without claiming cloud confirmation",
+    "Authenticated PR Markdown report downloads with actual review evidence and limitations",
+    "New secret-reference scenario renders uncertainty-aware evidence and the factor breakdown",
+    "Browser reload preserves session and persisted incidents",
+    "390px mobile navigation and layout work without horizontal overflow",
+    "Release desk walkthrough, scenario catalog, and factors fit a 390px mobile viewport"
+  ],
+  "javascript_errors": [],
+  "status": "passed"
+}

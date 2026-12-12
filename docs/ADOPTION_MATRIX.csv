@@ -1,0 +1,19 @@
+Capability,Decision,Implementation or next step,Boundary
+Guided story,Adopted independently,Release desk,"Observed milestones, no fixed days/scores"
+Change-intelligence factors,Adopted independently,reporting.py and ChangeIntelligence,Six non-additive evidence lenses
+Secret drift scenario,Adopted with correction,detectors.py; fixtures.py,Diff-only uncertainty; visible bindings accounted for
+Pydantic compatibility,Adopted with correction,detectors.py; fixtures.py,"Migration guidance, not assumed incompatibility"
+Root containers and column drops,Adopted independently,detectors.py; fixtures.py,Added executable lines only
+PR Markdown report,Adopted with authorization,/api/reviews/{id}/report,"Workspace-scoped; actual outputs, no automatic posting"
+CI workflow idea,Adopted independently,scripts/preflight.py; examples/github-actions,Manual template; explicit 0/1/2 outcomes; no PR code execution
+Policy reflection inventory,Adopted with labeling,Release desk,Local inventory not misrepresented as cloud reflection
+AI general patch drafting,Deferred,Roadmap in comparison report,Requires actual snapshot/apply/sandbox and human review
+Dataset/EDA/cleaning/feature modules,Deferred,Optional ML workspace roadmap,Separate schema/dependencies/jobs
+AutoML and explanations,Deferred,Optional ML workspace roadmap,Fix preprocessing/CV leakage first
+Dataset/model/API lineage,Deferred,Artifact registry roadmap,Immutable hashes and ownership checks
+Grounded ML assistant,Deferred,Read-only evidence assistant roadmap,Needs ML entities; existing Groq review/draft stays
+Cost/carbon/simulation/self-healing UI,Deferred,Measurement/estimation separation roadmap,Do not present formulas or templates as live operations
+Unsigned webhook,Rejected implementation,Safer manual CI template,Signature/SSRF/idempotency design needed
+VERIFIED_SAFE validator,Rejected implementation,Trusted Git-applied checks preserved,Reproduced unsafe success cases
+Fixed Day 1 baseline,Rejected implementation,Same-input comparison preserved,No fake linter or canned score
+Magic demo tokens/external API fallback,Rejected implementation,Existing signed workspace/same-origin API preserved,Avoid auth bypass and cross-origin secret/data egress

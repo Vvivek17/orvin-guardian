@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "mode": "local-only synthetic full HTTP + separate CLI subprocess",
+  "version": "2.1.0",
+  "checks": [
+    {
+      "scenario": "concurrency",
+      "observed_exit": 1,
+      "expected_exit": 1,
+      "gate": "hold",
+      "priority": 79,
+      "memory_source": "local"
+    },
+    {
+      "scenario": "docs",
+      "observed_exit": 0,
+      "expected_exit": 0,
+      "gate": "pass",
+      "priority": 0,
+      "memory_source": "not_needed"
+    }
+  ],
+  "provider_calls": 0,
+  "tokens_saved": false
+}

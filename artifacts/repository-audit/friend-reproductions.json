@@ -1,0 +1,137 @@
+{
+  "repository": "https://github.com/AlamNawazSha/orvin-guardian",
+  "commit": "f124d826d868d86f42d3e4d386b8655c70e019ff",
+  "python_files_parsed": 78,
+  "parse_errors": [],
+  "secret_like_literal_files": [],
+  "license_file_present": false,
+  "deterministic_reproductions": [
+    {
+      "case": "dangerous_docs_name",
+      "result": {
+        "risk_score": 10,
+        "risk_level": "LOW",
+        "gate_decision": "APPROVED",
+        "evidence_factors": [],
+        "issues_found": [
+          "Documentation or non-executable asset update. Zero deployment blast radius."
+        ],
+        "recommendations": [
+          "Safe to merge directly."
+        ],
+        "files_analyzed": [
+          "src/readme_loader.py"
+        ]
+      },
+      "input": {
+        "diff": "--- a/src/readme_loader.py\n+++ b/src/readme_loader.py\n@@ -1 +1 @@\n-pass\n+DROP TABLE customers;\n"
+      }
+    },
+    {
+      "case": "major_pin_equals",
+      "result": {
+        "risk_score": 10,
+        "risk_level": "LOW",
+        "gate_decision": "APPROVED",
+        "evidence_factors": [],
+        "issues_found": [
+          "Standard syntax and dependency boundaries satisfied. Zero high-risk blast radius indicators detected."
+        ],
+        "recommendations": [],
+        "files_analyzed": [
+          "requirements.txt"
+        ]
+      },
+      "input": {
+        "diff": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -1 +1 @@\n-numpy==1.26.4\n+numpy==2.1.0\n"
+      }
+    },
+    {
+      "case": "removed_line_keyword",
+      "result": {
+        "risk_score": 50,
+        "risk_level": "HIGH",
+        "gate_decision": "REQUIRES_CHANGES",
+        "evidence_factors": [
+          {
+            "category": "dependency_abi_break",
+            "severity": "CRITICAL",
+            "risk_points": 40,
+            "issue": "NumPy 2.0.0+ upgrade detected without Cython C-API ABI verification. Causes silent segmentation faults in compiled inference extensions.",
+            "recommendation": "Pin numpy<2.0.0 in requirements.txt or recompile Cython extensions against NumPy 2.x ABI headers."
+          }
+        ],
+        "issues_found": [
+          "NumPy 2.0.0+ upgrade detected without Cython C-API ABI verification. Causes silent segmentation faults in compiled inference extensions."
+        ],
+        "recommendations": [
+          "Pin numpy<2.0.0 in requirements.txt or recompile Cython extensions against NumPy 2.x ABI headers."
+        ],
+        "files_analyzed": [
+          "app.py"
+        ]
+      },
+      "input": {
+        "diff": "--- a/app.py\n+++ b/app.py\n@@ -1 +1 @@\n-import numpy # numpy>=2.0.0\n+pass\n"
+      }
+    },
+    {
+      "case": "comments_only",
+      "result": {
+        "is_verified": true,
+        "syntax_valid": true,
+        "rule_satisfied": false,
+        "checks_run": [
+          "Unified diff header validation",
+          "AST / Language syntax validation",
+          "Prevention rule satisfaction check"
+        ],
+        "verification_status": "VERIFIED_SAFE",
+        "verification_log": "Passed: Valid unified diff structure verified.\nNotice: Concurrency ceiling adjusted."
+      },
+      "input": {
+        "patch": "# No code modified",
+        "category": "hardware_oom"
+      }
+    },
+    {
+      "case": "invalid_python",
+      "result": {
+        "is_verified": true,
+        "syntax_valid": true,
+        "rule_satisfied": false,
+        "checks_run": [
+          "Unified diff header validation",
+          "AST / Language syntax validation",
+          "Prevention rule satisfaction check"
+        ],
+        "verification_status": "VERIFIED_SAFE",
+        "verification_log": "Passed: Valid unified diff structure verified.\nNotice: Python snippet AST check: '(' was never closed on partial hunk line.\nNotice: Concurrency ceiling adjusted."
+      },
+      "input": {
+        "patch": "--- a/a.py\n+++ b/a.py\n@@ -1 +1 @@\n-x=1\n+def broken(\n",
+        "category": "hardware_oom"
+      }
+    },
+    {
+      "case": "unsafe_workers",
+      "result": {
+        "is_verified": true,
+        "syntax_valid": true,
+        "rule_satisfied": true,
+        "checks_run": [
+          "Unified diff header validation",
+          "AST / Language syntax validation",
+          "Prevention rule satisfaction check"
+        ],
+        "verification_status": "VERIFIED_SAFE",
+        "verification_log": "Passed: Valid unified diff structure verified.\nPassed: YAML parser validated zero structural or indentation syntax errors.\nPassed: Verified worker concurrency capped to 4 (<= 4 VRAM safety limit)."
+      },
+      "input": {
+        "patch": "--- a/config.yaml\n+++ b/config.yaml\n@@ -1 +1 @@\n-worker_concurrency: 4\n+worker_concurrency: 999\n",
+        "category": "hardware_oom"
+      }
+    }
+  ],
+  "execution_scope": "Two inspected pure detector/validator modules only. No server, seed, ML training, or credential-dependent provider code was executed."
+}

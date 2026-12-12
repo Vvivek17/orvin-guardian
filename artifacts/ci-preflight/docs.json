@@ -1,0 +1,122 @@
+{
+  "id": "run-a4e11b03-6606-4595-a72a-e485611ae164",
+  "created_at": "2026-11-14T08:10:35.094662+00:00",
+  "engine_version": "guardian-evidence-2.1.0",
+  "title": "CI preflight review",
+  "service": "atlas-inference",
+  "environment": "production",
+  "diff": "--- a/README.md\n+++ b/README.md\n@@ -1,2 +1,2 @@\n-# Cache setup\n-Use the cache for local development.\n+# Redis cache setup\n+Use Redis for local development.",
+  "diff_hash": "094efc1c034d6e0eea72c8ff150115259d217e75025d92e88bd7791bd4ebc06f",
+  "head_sha": null,
+  "source_url": null,
+  "risk_index": 0,
+  "base_risk": 0,
+  "memory_contribution": 0,
+  "decision": "pass",
+  "summary": "Documentation-only change. No supported executable risk pattern was detected, and no unrelated incident was applied.",
+  "findings": [],
+  "facts": {
+    "files_changed": 1,
+    "docs_only": true,
+    "workers": null,
+    "old_workers": null
+  },
+  "memory_enabled": true,
+  "memory_source": "not_needed",
+  "memory_matches": [],
+  "rejected_memories": [
+    {
+      "id": "inc-3c55c21d-1f63-4cff-a00b-dfb9cbd0ada4",
+      "title": "Staging worker limit from a retired deployment",
+      "reason": "Different environment."
+    },
+    {
+      "id": "inc-77ea4fb1-5719-4ccb-924d-af4209fcfed0",
+      "title": "NumPy extension compatibility failed during deployment",
+      "reason": "No matching current code evidence; keyword overlap is insufficient."
+    },
+    {
+      "id": "inc-3103eb95-b493-49a3-9e5a-636c23575712",
+      "title": "Atlas workers exhausted the shared GPU budget",
+      "reason": "No matching current code evidence; keyword overlap is insufficient."
+    }
+  ],
+  "provider_state": {
+    "recall": {
+      "status": "not_needed",
+      "message": "No supported risky code pattern; no incident forced into this review."
+    },
+    "reflection": {
+      "status": "not_requested"
+    },
+    "groq": {
+      "status": "not_requested"
+    }
+  },
+  "provider_facts": [],
+  "reflection": null,
+  "narrative": null,
+  "context_incomplete": false,
+  "duration_ms": 1,
+  "score_disclaimer": "Heuristic priority index, not an outage probability or measured blast radius.",
+  "validation": null,
+  "feedback": [],
+  "release_gate": {
+    "status": "pass",
+    "exit_code": 0,
+    "reasons": [],
+    "scope": "Focused deterministic review only. No remote merge is blocked and no production safety is certified."
+  },
+  "change_intelligence": {
+    "lenses": [
+      {
+        "category": "concurrency",
+        "title": "Capacity & workers",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "dependency",
+        "title": "Dependency compatibility",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "secret_drift",
+        "title": "Secrets & configuration",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "migration",
+        "title": "Database changes",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "permissions",
+        "title": "Container & access",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "timeout",
+        "title": "Timeout behavior",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      }
+    ],
+    "finding_count": 0,
+    "files_changed": 1,
+    "base_index": 0,
+    "memory_adjustment": 0,
+    "final_index": 0,
+    "notice": "Detector weights are priority signals, not probabilities. Lens values are not additive risk percentages."
+  }
+}

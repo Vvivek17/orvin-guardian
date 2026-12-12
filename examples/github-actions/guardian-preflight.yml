@@ -1,0 +1,53 @@
+# Optional MANUAL template. Not enabled from this examples/ directory.
+# Uses trusted default-branch client code; treats PR contents strictly as text.
+name: Guardian manual preflight
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number in this repository
+        required: true
+        type: string
+      service:
+        description: Guardian service scope
+        required: true
+        default: atlas-inference
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch PR as text, never execute its code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo 'Invalid PR number'; exit 2; }
+          gh pr diff "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" > change.diff
+      - name: Run bounded Guardian policy
+        env:
+          GUARDIAN_SERVER_URL: ${{ secrets.GUARDIAN_SERVER_URL }}
+          GUARDIAN_SESSION_TOKEN: ${{ secrets.GUARDIAN_SESSION_TOKEN }}
+          SERVICE: ${{ inputs.service }}
+        run: python scripts/preflight.py --diff change.diff --service "$SERVICE" --output guardian-preflight
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guardian-preflight-evidence
+          path: |
+            guardian-preflight.json
+            guardian-preflight.md
+          if-no-files-found: warn
+          retention-days: 7

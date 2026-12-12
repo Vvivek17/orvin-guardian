@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "model": "openai/gpt-oss-120b",
+  "structured_output_valid": true,
+  "usage": {
+    "queue_time": 0.182276712,
+    "prompt_tokens": 259,
+    "prompt_time": 0.011712783,
+    "completion_tokens": 437,
+    "completion_time": 0.902148769,
+    "total_tokens": 696,
+    "total_time": 0.913861552,
+    "completion_tokens_details": {
+      "reasoning_tokens": 315
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "run-08156f85-ca74-4c12-93b2-9dc39906c14e",
+  "created_at": "2026-11-14T08:10:34.929668+00:00",
+  "engine_version": "guardian-evidence-2.1.0",
+  "title": "CI preflight review",
+  "service": "atlas-inference",
+  "environment": "production",
+  "diff": "--- a/deploy/inference.json\n+++ b/deploy/inference.json\n@@ -1,5 +1,5 @@\n {\n   \"service\": \"atlas-inference\",\n-  \"worker_concurrency\": 2,\n+  \"worker_concurrency\": 8,\n   \"deployment\": \"shared-gpu\"\n }",
+  "diff_hash": "25224cf773e8a2762d3e9ef4d43df26e64e8afcdc7f55a443230862b6c3becd0",
+  "head_sha": null,
+  "source_url": null,
+  "risk_index": 79,
+  "base_risk": 44,
+  "memory_contribution": 35,
+  "decision": "block",
+  "summary": "The current change violates a recorded service-specific constraint. 1 applicable incident(s) explain why this needs attention.",
+  "findings": [
+    {
+      "id": "f-1",
+      "category": "concurrency",
+      "weight": 44,
+      "severity": "medium",
+      "file": "deploy/inference.json",
+      "line": 3,
+      "evidence": "  \"worker_concurrency\": 8,",
+      "title": "Worker capacity boundary changed",
+      "detail": "Worker concurrency changes from 2 to 8. Deployment capacity must be established; this is not an OOM prediction.",
+      "memory_ids": [
+        "inc-3103eb95-b493-49a3-9e5a-636c23575712"
+      ],
+      "current_value": 8,
+      "previous_value": 2,
+      "failed_fixes": [
+        "Restarting all workers reproduced the failure.",
+        "Increasing request timeouts did not address capacity."
+      ]
+    }
+  ],
+  "facts": {
+    "files_changed": 1,
+    "docs_only": false,
+    "workers": 8,
+    "old_workers": 2
+  },
+  "memory_enabled": true,
+  "memory_source": "local",
+  "memory_matches": [
+    {
+      "title": "Atlas workers exhausted the shared GPU budget",
+      "service": "atlas-inference",
+      "environment": "production",
+      "category": "concurrency",
+      "description": "Synthetic fixture incident: raising worker_concurrency from 2 to 8 exceeded the shared deployment budget. The approved configuration guard limits this fixture to four workers. This is not a measured CUDA benchmark.",
+      "root_cause": "Each process loads a model replica; unrestricted concurrency exceeded this service\u2019s approved deployment capacity.",
+      "prevention": "For atlas-inference production on the shared-gpu deployment, require worker_concurrency <= 4. Re-evaluate after any hardware or model change.",
+      "failed_fixes": [
+        "Restarting all workers reproduced the failure.",
+        "Increasing request timeouts did not address capacity."
+      ],
+      "verification": "fixture_verified",
+      "max_workers": 4,
+      "synthetic": true,
+      "id": "inc-3103eb95-b493-49a3-9e5a-636c23575712",
+      "created_at": "2026-11-14T08:10:34.832134+00:00",
+      "status": "active",
+      "source": "synthetic_fixture",
+      "sync": {
+        "status": "local_only",
+        "message": "Durably saved in SQLite. No Hindsight retention is claimed."
+      },
+      "applicability": "Same service, environment and detected change category. Current 8 workers exceed recorded bound 4.",
+      "constraint_violated": true,
+      "provider_facts": [],
+      "memory_origin": "local"
+    }
+  ],
+  "rejected_memories": [
+    {
+      "id": "inc-3c55c21d-1f63-4cff-a00b-dfb9cbd0ada4",
+      "title": "Staging worker limit from a retired deployment",
+      "reason": "Different environment."
+    },
+    {
+      "id": "inc-77ea4fb1-5719-4ccb-924d-af4209fcfed0",
+      "title": "NumPy extension compatibility failed during deployment",
+      "reason": "No matching current code evidence; keyword overlap is insufficient."
+    }
+  ],
+  "provider_state": {
+    "recall": {
+      "status": "local_only",
+      "message": "Using explicit SQLite benchmark memory. Hindsight is NOT connected; this is not a sponsor-integration proof."
+    },
+    "reflection": {
+      "status": "not_requested"
+    },
+    "groq": {
+      "status": "not_requested"
+    }
+  },
+  "provider_facts": [],
+  "reflection": null,
+  "narrative": null,
+  "context_incomplete": false,
+  "duration_ms": 2,
+  "score_disclaimer": "Heuristic priority index, not an outage probability or measured blast radius.",
+  "validation": null,
+  "feedback": [],
+  "release_gate": {
+    "status": "hold",
+    "exit_code": 1,
+    "reasons": [
+      "The current review policy requires remediation."
+    ],
+    "scope": "Focused deterministic review only. No remote merge is blocked and no production safety is certified."
+  },
+  "change_intelligence": {
+    "lenses": [
+      {
+        "category": "concurrency",
+        "title": "Capacity & workers",
+        "finding_count": 1,
+        "peak_weight": 44,
+        "files": [
+          "deploy/inference.json"
+        ]
+      },
+      {
+        "category": "dependency",
+        "title": "Dependency compatibility",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "secret_drift",
+        "title": "Secrets & configuration",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "migration",
+        "title": "Database changes",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "permissions",
+        "title": "Container & access",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      },
+      {
+        "category": "timeout",
+        "title": "Timeout behavior",
+        "finding_count": 0,
+        "peak_weight": 0,
+        "files": []
+      }
+    ],
+    "finding_count": 1,
+    "files_changed": 1,
+    "base_index": 44,
+    "memory_adjustment": 35,
+    "final_index": 79,
+    "notice": "Detector weights are priority signals, not probabilities. Lens values are not additive risk percentages."
+  }
+}

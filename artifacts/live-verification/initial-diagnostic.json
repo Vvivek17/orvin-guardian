@@ -1,0 +1,74 @@
+{
+  "credential_values_saved": false,
+  "existing_cloud_memories_modified": false,
+  "hindsight_auth_http": 200,
+  "hindsight_bank_list_shape": "dict",
+  "hindsight_banks_returned": 2,
+  "groq_auth_http": 200,
+  "groq_default_model_available": false,
+  "groq_model_candidates": [
+    "openai/gpt-oss-120b"
+  ],
+  "existing_bank_recall_http": 200,
+  "recall_top_level_types": {
+    "results": "list",
+    "trace": "NoneType",
+    "entities": "dict",
+    "chunks": "dict",
+    "source_facts": "dict",
+    "source_facts_truncated": "bool"
+  },
+  "recall_result_shapes": [
+    {
+      "id": "str",
+      "text": "str",
+      "context": "NoneType",
+      "document_id": "NoneType",
+      "metadata": "NoneType",
+      "chunk_id": "NoneType",
+      "source_fact_ids": "list"
+    },
+    {
+      "id": "str",
+      "text": "str",
+      "context": "str",
+      "document_id": "str",
+      "metadata": "dict",
+      "chunk_id": "str",
+      "source_fact_ids": "NoneType"
+    },
+    {
+      "id": "str",
+      "text": "str",
+      "context": "NoneType",
+      "document_id": "NoneType",
+      "metadata": "NoneType",
+      "chunk_id": "NoneType",
+      "source_fact_ids": "list"
+    },
+    {
+      "id": "str",
+      "text": "str",
+      "context": "str",
+      "document_id": "str",
+      "metadata": "dict",
+      "chunk_id": "str",
+      "source_fact_ids": "NoneType"
+    },
+    {
+      "id": "str",
+      "text": "str",
+      "context": "NoneType",
+      "document_id": "NoneType",
+      "metadata": "NoneType",
+      "chunk_id": "NoneType",
+      "source_fact_ids": "list"
+    }
+  ],
+  "recall_results_count": 7,
+  "original_parser": {
+    "status": "failed",
+    "exception_type": "TypeError",
+    "message": "unsupported operand type(s) for +: 'NoneType' and 'str'"
+  }
+}

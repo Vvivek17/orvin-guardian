@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: orvin-guardian
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: guardian-memory
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: GUARDIAN_DATA_DIR
+        value: /app/data
+      - key: GUARDIAN_PASSWORD
+        sync: false
+      - key: HINDSIGHT_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: HINDSIGHT_API_URL
+        value: https://api.hindsight.vectorize.io
+      - key: HINDSIGHT_BANK_ID
+        value: orvin-guardian
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b

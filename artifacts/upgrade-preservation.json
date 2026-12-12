@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "baseline_archive": "orvin-guardian-before-demo-upgrade.zip",
+  "baseline_source_doc_config_files_preserved": 68,
+  "missing_baseline_files": [],
+  "baseline_test_functions_preserved": 37,
+  "engine_methods_preserved": true,
+  "rebuilt_assets_replace_old_hashed_assets": true,
+  "new_runtime_dependencies": 0,
+  "database_schema_migration_required": false,
+  "browser_token_format_changed": false,
+  "private_data_bundled": false
+}
